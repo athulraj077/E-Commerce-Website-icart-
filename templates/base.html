@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iCart - {% block title %}Online Shopping{% endblock %}</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            /* Updated color palette */
+            --cream: #f1faee;
+            --primary: #1a237e;     /* Darker blue as primary */
+            --secondary: #34495e;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+            --gradient-start: #1a237e;
+            --gradient-end: #283593;
+            --text-light: #ecf0f1;
+            --text-dark: #2c3e50;
+            --light-green: #C7DB9C;
+            --cream: #FFF0BD;
+            --salmon: #FDAB9E;
+            --red: #E50046;
+            --btn-primary: #1a237e;  /* New variable for buttons */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+     
+
+        /* Updated Navbar styling */
+        .navbar {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand i {
+            transform: rotate(-15deg);
+            transition: transform 0.3s ease;
+        }
+      
+        .navbar-brand:hover i {
+            transform: rotate(0deg);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) ;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        .nav-tabs .nav-link {
+            color: #000000;  /* Black text color */
+            font-weight: 500;
+            padding: 10px 20px;
+            border: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+    
+        .nav-tabs .nav-link:hover {
+            border-color: transparent;
+            color: #000000;  /* Keep black on hover */
+            background-color: rgba(0,0,0,0.05);  /* Light background on hover */
+        }
+    
+        .nav-tabs .nav-link.active {
+            color: #000000;  /* Keep black when active */
+            border: none;
+            border-bottom: 2px solid #000000;  /* Black bottom border for active tab */
+            background-color: transparent;
+        }
+
+        /* Update the nav-link hover styles */
+        .nav-item:not(.dropdown):not(.me-3) .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-item:not(.dropdown):not(.me-3) .nav-link:hover::after {
+            width: 50%;
+        }
+
+        /* Fix Add to Cart button visibility */
+        .btn-primary {
+            background-color: var(--btn-primary);
+            border-color: var(--btn-primary);
+            color: white;
+            opacity: 1 !important;  /* Always visible */
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gradient-end);
+            border-color: var(--gradient-end);
+            transform: translateY(-2px);
+        }
+
+        /* Fix View Details button */
+        .btn-outline-primary {
+            color: var(--btn-primary);
+            border-color: var(--btn-primary);
+            background-color: white;
+            opacity: 1 !important;  /* Always visible */
+        }
+
+        .btn-outline-primary:hover {
+            color: white;
+            background-color: var(--btn-primary);
+            border-color: var(--btn-primary);
+        }
+
+        .card {
+            transition: all 0.3s;
+            border-radius: 10px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Footer styling */
+        .footer {
+            background: linear-gradient(135deg, var(--gradient-end), var(--gradient-start));
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success), var(--warning), var(--danger));
+        }
+
+        .footer a {
+            color: var(--text-light) !important;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--accent) !important;
+            transform: translateX(5px);
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .badge-sale {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .hero-section {
+        
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--red);
+        }
+        .alert {
+            border: none;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .alert-success {
+            background-color: #f0fff4;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        .alert-error {
+            background-color: #fff5f5;
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .cart-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .admin-sidebar {
+            background-color: var(--secondary);
+            color: white;
+            height: 100%;
+            min-height: calc(100vh - 56px);
+            
+        }
+
+        .admin-sidebar a {
+            color: rgba(255,255,255,0.8);
+            padding: 10px 15px;
+            display: block;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .admin-sidebar a:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            text-decoration: none;
+        }
+
+      
+
+        /* Animation for product cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated-card {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Responsive font sizes */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+    
+    
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.5rem 0;
+            }
+
+            .footer {
+                padding: 2rem 0 1rem;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        /* Social icons enhancement */
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        /* Quick Links Enhancement */
+        .footer h5 {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer h5::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+
+        /* Cart and Orders enhancement */
+        .nav-item .badge {
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover .badge {
+            transform: scale(1.2);
+        }
+
+        /* Profile image styling */
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profile-img:hover {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        
+        
+        .search-wrapper {
+            width: 300px;
+            margin: 0 15px;
+        }
+
+        .search-input {
+            border-radius: 25px 0 0 25px !important;
+            border: 2px;
+            border-right: none;
+            padding-left: 20px;
+            height: 45px;
+            background-color: white;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            box-shadow: none;
+            background-color: white;
+        }
+
+        .search-btn {
+            border-radius: 0 25px 25px 0 !important;
+
+            border: 2px ;
+            color: white;
+            padding: 0 25px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .search-btn:hover {
+            
+            transform: translateX(3px);
+            background: var(--gradient-end);
+        }
+        
+
+       
+
+        /* Responsive search bar */
+        @media (max-width: 768px) {
+            .search-wrapper {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .search-input {
+                height: 40px;
+            }
+
+            .search-btn {
+                padding: 0 15px;
+            }
+        }
+
+        /* Remove all existing profile dropdown styles and replace with these */
+        .profile-dropdown {
+            min-width: 250px;
+            padding: 0 !important;
+            margin-top: 0.5rem;
+            border: none !important;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            background: white;
+        }
+
+        .profile-header {
+            background: var(--gradient-start);
+            padding: 1rem;
+            text-align: left;
+            margin: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .profile-header h5 {
+            color: white;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .profile-header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .profile-dropdown .dropdown-item {
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            margin: 0;
+        }
+
+        .profile-dropdown .dropdown-item i {
+            width: 20px;
+            margin-right: 10px;
+            font-size: 1rem;
+            color: var(--gradient-start);
+        }
+
+        .profile-dropdown .dropdown-item:hover {
+            background: rgba(26,35,126,0.05);
+            border-left: 3px solid var(--gradient-start);
+            padding-left: 1.25rem;
+        }
+
+        .profile-dropdown .dropdown-divider {
+            margin: 0;
+            opacity: 0.08;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .profile-dropdown .dropdown-item.text-danger {
+            color: var(--danger) !important;
+        }
+
+        .profile-dropdown .dropdown-item.text-danger i {
+            color: var(--danger);
+        }
+
+        .profile-dropdown .dropdown-item.text-danger:hover {
+            background: rgba(231,76,60,0.1);
+            border-left-color: var(--danger);
+        }
+
+        .discount-badge {
+            background-color: var(--success);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .original-price {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .final-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-tabs .nav-link {
+            color: #000000;  /* Black text color */
+            font-weight: 500;
+            padding: 10px 20px;
+            border: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+    
+        .nav-tabs .nav-link:hover {
+            border-color: transparent;
+            color: #000000;  /* Keep black on hover */
+            background-color: rgba(0,0,0,0.05);  /* Light background on hover */
+        }
+    
+        .nav-tabs .nav-link.active {
+            color: #000000;  /* Keep black when active */
+            border: none;
+            border-bottom: 2px solid #000000;  /* Black bottom border for active tab */
+            background-color: transparent;
+        }
+
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body style="z-index: 10; min-height: 100vh; display: flex; flex-direction: column;">
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-shopping-cart me-2"></i>iCart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'product_list' %}">Products</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            {% for category in categories %}
+                                <li><a class="dropdown-item" href="{% url 'category_detail' category.slug %}">{{ category.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                </ul>
+                <form class="d-flex ms-auto me-3" action="{% url 'search' %}" method="GET">
+                    <div class="search-wrapper">
+                        <div class="input-group">
+                            <input type="search" name="q" class="form-control search-input" placeholder="Search products..." value="{{ request.GET.q|default:'' }}" aria-label="Search">
+                            <button class="btn search-btn" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <!-- Cart -->
+                        <li class="nav-item me-3 pt-2">
+                            <a class="nav-link d-flex align-items-center" href="{% url 'cart_detail' %}">
+                                <div class="position-relative">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    {% if cart_count %}
+                                        <span class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">
+                                            {{ cart_count }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                <span class="ms-2">Cart</span>
+                            </a>
+                        </li>
+
+                        <!-- Orders -->
+                        <li class="nav-item me-3 pt-2">
+                            <a class="nav-link d-flex align-items-center" href="{% url 'orders' %}">
+                                <i class="fas fa-shopping-bag me-1"></i>
+                                <span>Orders</span>
+                            </a>
+                        </li>
+
+                        <!-- Profile Dropdown -->
+                        <div class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                {% if user.profile.profile_image %}
+                                <img src="{{ user.profile.profile_image.url }}" class="rounded-circle profile-img" alt="Profile">
+                                {% else %}
+                                <img src="{% static 'images/profile/profile.jpg' %}" class="rounded-circle profile-img" alt="Profile">                                
+                                {% endif %}
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end profile-dropdown">
+                                <div class="profile-header">
+                                    <h5 class="mb-1">{{ user.username }}</h5>
+                                    <p class="text-white mb-0">{{ user.email }}</p>
+                                </div>
+                                
+                                <a class="dropdown-item" href="{% url 'profile' %}">
+                                    <i class="fas fa-user me-2"></i>My Profile
+                                </a>
+                                {% if user.is_staff %}
+                                    <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                                        <i class="fas fa-cog me-2"></i>Admin Panel
+                                    </a>
+                                {% endif %}
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="{% url 'logout' %}">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'register' %}">Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main content -->
+    <div style="flex: 1 0 auto;">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <a class="navbar-brand" href="{% url 'home' %}">
+                        <i class="fas fa-shopping-cart me-2"></i>iCart
+                    </a>
+                    <p>Your trusted Apple reseller — delivering genuine Apple products with quality service and great prices.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'home' %}" class="text-decoration-none text-dark">Home</a></li>
+                        <li><a href="{% url 'product_list' %}" class="text-decoration-none text-dark">Products</a></li>
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'cart_detail' %}" class="text-decoration-none text-dark">Cart</a></li>
+                            <li><a href="{% url 'orders' %}" class="text-decoration-none text-dark">My Orders</a></li>
+                        {% else %}
+                            <li><a href="{% url 'login' %}" class="text-decoration-none text-dark">Login</a></li>
+                            <li><a href="{% url 'register' %}" class="text-decoration-none text-dark">Register</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Church Street, Bengaluru</p>
+                    <p><i class="fas fa-phone me-2"></i> +91 8945678921</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@icart.com</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-dark me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-dark me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-dark me-2"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; {% now "Y" %} iCart. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Custom JS -->
+    <script>
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+
+        // Animation for product cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.animated-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.style.animation = 'fadeIn 0.5s ease-out forwards';
+                }, 100 * index);
+            });
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
